@@ -1,0 +1,115 @@
+{
+  "manifest_version": "0.3",
+  "name": "figcraft-mcp-server",
+  "version": "1.0.0",
+  "display_name": "FigCraft Bridge",
+  "description": "Design screens, web pages, components and icons with the FigCraft app installed on Windows, macOS or Linux: frames with auto layout, text, shapes and components with instances, a design review with automatic fixes, and export to PNG, JPG, SVG, PDF and WEBP. Not affiliated with FigCraft or Storytold.",
+  "long_description": "Design user interfaces with the FigCraft you already have installed on Windows, macOS or Linux (tested with 0.19.0 on Windows 11), the open-source, Figma-class interface design tool.\n\n- **Create** screens, web pages, banners and icons from a tree of layers: frames with auto layout (direction, gap, padding, alignment, hug / fill sizing), text with fonts and weights, rectangles, ellipses, polygons, stars, lines and vectors, and components with copies (instances) that keep following them and carry their own text.\n- **Edit** existing .figcraft files (and .fig, .sketch, .penpot or .svg, imported best effort): set properties of layers by name, change texts, find and replace, add layers or component copies, delete or rename layers.\n- **Review** every design: spacing, radii, type, colour, contrast and naming, with a score out of 100 and automatic fixes.\n- **Export** each top-level frame as PNG, JPG, SVG, PDF or WEBP, convert imported files to editable .figcraft, and look at frames as pictures.\n- **Advanced**: run any of FigCraft's engine commands and open designs in the FigCraft app.\n\nThe connector drives FigCraft's own headless engine (figcraft-cli), confined to a private temporary folder for each job. Everything runs locally with no network access; originals are only read and files are never overwritten unless you ask. FigCraft is an open-source project by Storytold; this connector is not affiliated with or endorsed by them.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/figcraft-mcp-server"
+  },
+  "homepage": "https://github.com/jhonsu01/figcraft-mcp-server",
+  "support": "https://github.com/jhonsu01/figcraft-mcp-server/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/bundle.cjs"
+      ],
+      "env": {
+        "FIGCRAFT_DIR": "${user_config.figcraft_dir}",
+        "FIGCRAFT_CLI": "${user_config.figcraft_cli}"
+      }
+    }
+  },
+  "user_config": {
+    "figcraft_dir": {
+      "type": "directory",
+      "title": "FigCraft folder",
+      "description": "Install folder of FigCraft (or FigCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\FigCraft, C:\\Program Files\\ArtCraft\\FigCraft, /Applications/FigCraft.app, /usr/bin, /opt/figcraft or PATH.",
+      "required": false
+    },
+    "figcraft_cli": {
+      "type": "file",
+      "title": "figcraft-cli executable (optional)",
+      "description": "Only if figcraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "create_design",
+      "description": "Design screens and components: frames, auto layout, text, shapes, instances"
+    },
+    {
+      "name": "edit_design",
+      "description": "Change layers, texts and components of a design and save a copy"
+    },
+    {
+      "name": "export_design",
+      "description": "Export frames as PNG, JPG, SVG, PDF, WEBP or convert to .figcraft"
+    },
+    {
+      "name": "review_design",
+      "description": "Design review with a score, findings and automatic fixes"
+    },
+    {
+      "name": "get_design_info",
+      "description": "Pages, frames, layer tree, components, styles and fonts"
+    },
+    {
+      "name": "render_design",
+      "description": "Pictures of a page or of given frames"
+    },
+    {
+      "name": "list_figcraft_catalog",
+      "description": "Engine commands, layer types, properties and formats"
+    },
+    {
+      "name": "run_figcraft_commands",
+      "description": "Run any FigCraft engine command on a new or opened design"
+    },
+    {
+      "name": "open_in_figcraft",
+      "description": "Open designs in the FigCraft app"
+    },
+    {
+      "name": "get_figcraft_status",
+      "description": "Check the FigCraft installation, version and commands"
+    }
+  ],
+  "keywords": [
+    "figcraft",
+    "figma",
+    "ui-design",
+    "ux",
+    "prototyping",
+    "components",
+    "auto-layout",
+    "svg",
+    "design-review",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "license": "Apache-2.0",
+  "documentation": "https://github.com/jhonsu01/figcraft-mcp-server#readme"
+}

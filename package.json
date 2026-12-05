@@ -1,0 +1,71 @@
+{
+  "name": "figcraft-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for FigCraft: frames with auto layout, text, shapes and components with instances, a design review with automatic fixes, and export to PNG, JPG, SVG, PDF and WEBP, with FigCraft's own engine, from Claude (Windows, macOS, Linux).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "figcraft-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/bundle.mjs",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "pack:mcpb": "npm run build && npx -y @anthropic-ai/mcpb pack . figcraft-mcp-server.mcpb",
+    "pack:codex": "npm run build && node scripts/pack-codex.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "figcraft",
+    "figma",
+    "ui-design",
+    "ux",
+    "prototyping",
+    "components",
+    "auto-layout",
+    "svg",
+    "design-review",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "author": "Jhon Supelano (https://github.com/jhonsu01)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/figcraft-mcp-server.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "codex": {
+    "shortDescription": "Design screens, components and frames with your local FigCraft",
+    "category": "Design",
+    "brandColor": "#12C996",
+    "defaultPrompt": [
+      "Design a mobile sign-in screen with a button component as PNG and SVG",
+      "Review this design and fix the spacing and contrast issues",
+      "Export every frame of this .fig file as PNG at 2x"
+    ]
+  }
+}
