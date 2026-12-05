@@ -117,6 +117,7 @@ function safeName(n: string): string {
  */
 export async function saveAll(s: FigCraftSession, base: SaveBase, formats: string[], o: { scale?: number; frames?: string[] } = {}): Promise<unknown[]> {
   const out: unknown[] = [];
+  s.overwrite = !!base.overwrite;
   const pages = await tree(s, 1);
   let frames = topFrames(pages);
   if (o.frames?.length) {
@@ -461,7 +462,7 @@ export function registerDesignTools(server: McpServer): void {
         save: z.boolean().default(false),
         ...outputSchema,
       },
-      annotations: READ,
+      annotations: WRITE,
     },
     async (args) => {
       try {

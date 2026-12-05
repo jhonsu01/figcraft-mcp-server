@@ -168,6 +168,19 @@ check(cmds.body.count > 3, `catalog commands "component": ${cmds.body.count}`);
 const rel = await call('get_design_info', { input_path: 'relativo.figcraft' });
 check(rel.isError && /absolute/i.test(JSON.stringify(rel.body)), 'relative paths rejected');
 
+// a raw save onto an existing file needs overwrite; folders and other file types are refused
+const victim = join(out, 'existente.png');
+writeFileSync(victim, 'keep me');
+const raw = await call('run_figcraft_commands', { steps: [{ id: 'create_node', params: { type: 'frame', name: 'X', width: 40, height: 40 } }, { id: 'export', params: { format: 'png', path: victim } }], preview: false });
+check(!raw.body.success && /already exists/.test(JSON.stringify(raw.body)) && readFileSync(victim, 'utf8') === 'keep me', 'raw save onto an existing file refused without overwrite');
+const raw2 = await call('run_figcraft_commands', { steps: [{ id: 'create_node', params: { type: 'frame', name: 'X', width: 40, height: 40 } }, { id: 'export', params: { format: 'png', path: victim } }], overwrite: true, preview: false });
+check(raw2.body.success && readFileSync(victim, 'utf8') !== 'keep me', 'raw save replaces it with overwrite: true');
+const rawDir = await call('run_figcraft_commands', { steps: [{ id: 'file.open', params: { path: out } }], preview: false });
+check(!rawDir.body.success && /folder/.test(JSON.stringify(rawDir.body)), 'folders refused as command inputs');
+writeFileSync(join(out, 'nota.txt'), 'x');
+const wrongExt = await call('get_design_info', { input_path: join(out, 'nota.txt') });
+check(wrongExt.isError && /Unsupported file type/.test(JSON.stringify(wrongExt.body)), 'files of other types refused');
+
 await client.close();
 console.log(failures === 0 ? `\nALL OK in ${((Date.now() - t0) / 1000).toFixed(1)} s (${out})` : `\n${failures} FAILED (${out})`);
 process.exit(failures === 0 ? 0 : 1);

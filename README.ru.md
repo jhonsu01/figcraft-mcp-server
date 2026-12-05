@@ -164,7 +164,7 @@ claude mcp add figcraft -- node "$PWD/dist/bundle.cjs"
 ```bash
 npm run build       # TypeScript + бандл в одном файле (dist/bundle.cjs)
 npm test            # модульные тесты (логика путей Windows, macOS и Linux)
-npm run test:e2e    # 23 сквозных проверок через настоящий MCP stdio (синтетические дизайны)
+npm run test:e2e    # 27 сквозных проверок через настоящий MCP stdio (синтетические дизайны)
 npm run pack:mcpb   # figcraft-mcp-server.mcpb
 npm run pack:codex  # zip плагина для Codex / DeepSeek Harness
 ```

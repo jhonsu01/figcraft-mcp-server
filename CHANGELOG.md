@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] - 2026-12-05
+### Fixed
+- `run_figcraft_commands`: a save or export command aimed at a file that already exists is refused unless `overwrite: true` (files written earlier in the same job can still be saved again). Folders are refused as command inputs.
+- The render tool is marked as a tool that can write files (it saves PNG files when `save` is true).
+- Input files given one by one are checked against the supported types too, not only the files found in a folder.
+### Verified
+- FigCraft 0.19.0 on Windows 11 and Debian 12 (Docker): 27/27 end-to-end checks each; 11 unit tests.
+
 ## [1.0.0] - 2026-12-05
 ### Added
 - First release: 10 tools over FigCraft's headless engine (`figcraft-cli mcp`) for Windows, macOS and Linux: `create_design`, `edit_design`, `export_design`, `review_design`, `get_design_info`, `render_design`, `list_figcraft_catalog`, `run_figcraft_commands`, `open_in_figcraft`, `get_figcraft_status`.
